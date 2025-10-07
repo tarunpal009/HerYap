@@ -1,0 +1,26 @@
+import { io } from "socket.io-client";
+
+const socket = io("http://localhost:4000");
+
+const root = document.getElementById("root");
+root.innerHTML = `
+  <h1>Welcome to HerYap 💬</h1>
+  <div>
+    <input id="msg" placeholder="Type a message..." />
+    <button id="sendBtn">Send</button>
+  </div>
+  <div id="chat"></div>
+`;
+
+document.getElementById("sendBtn").onclick = () => {
+  const msg = document.getElementById("msg").value;
+  if (msg) socket.emit("sendMessage", msg);
+  document.getElementById("msg").value = "";
+};
+
+socket.on("receiveMessage", (data) => {
+  const chatBox = document.getElementById("chat");
+  const msgDiv = document.createElement("div");
+  msgDiv.textContent = data;
+  chatBox.appendChild(msgDiv);
+});

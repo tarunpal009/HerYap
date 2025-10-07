@@ -1,0 +1,15 @@
+{
+  "name": "heryap-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "parcel public/index.html --port 3000",
+    "build": "parcel build public/index.html --dist-dir ../backend/public"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.2"
+  },
+  "devDependencies": {
+    "parcel": "^2.9.3"
+  }
+}
